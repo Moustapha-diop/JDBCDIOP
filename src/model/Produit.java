@@ -4,18 +4,27 @@ public class Produit {
     private int id;
     private int prix;
     private int quantite;
-    private int user_id;
+    private Utilisateur user;
     private String libelle;
 
     public Produit() {
     }
 
-    public Produit(String libelle, int prix, int quantite, int user_id) {
+    public Produit(String libelle, int prix, int quantite,Utilisateur user) {
         this.id=id;
         this.libelle = libelle;
         this.prix = prix;
         this.quantite = quantite;
-        this.user_id = user_id;
+
+        this.user=user;
+    }
+
+    public Utilisateur getUser() {
+        return user;
+    }
+
+    public void setUser(Utilisateur user) {
+        this.user = user;
     }
 
     public int getId() {
@@ -50,17 +59,10 @@ public class Produit {
         this.quantite = quantite;
     }
 
-    public int getUser_id() {
-        return user_id;
-    }
-
-    public void setUser_id(int user_id) {
-        this.user_id = user_id;
-    }
 
     @Override
     public String toString() {
-        return "Produit{" + "id=" + id + ", prix=" + prix + ", quantite=" + quantite + ", user_id=" + user_id + ", libelle='" + libelle + '\'' +
+        return "Produit{" + "id=" + id + ", prix=" + prix + ", quantite=" + quantite + ", user=" +user.getUsername()  + ", libelle='" + libelle + '\'' +
                 '}';
     }
 }

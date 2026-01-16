@@ -7,7 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DBconnexion {
+public class DBconnexion implements IUtilisateur,IProduit {
     public String url="JDBC:mysql://localhost:3306/jdbcintro";
     public String user="root";
     public String password="";
@@ -91,7 +91,7 @@ public class DBconnexion {
         ) {
             statement.setInt(1, p.getPrix());
             statement.setInt(2, p.getQuantite());
-            statement.setInt(3, p.getUser_id());
+            statement.setInt(3, p.getUser().getId());
             statement.setString(4, p.getLibelle());
             statement.executeUpdate();
         } catch (SQLException e) {
@@ -119,7 +119,7 @@ public class DBconnexion {
                     p.setId(resultat.getInt("id"));
                     p.setPrix(resultat.getInt("prix"));
                     p.setQuantite(resultat.getInt("quantite"));
-                    p.setUser_id(resultat.getInt("user_id"));
+                    p.setUser(u);
                     p.setLibelle(resultat.getString("libelle"));
                     liste.add(p);
                 }

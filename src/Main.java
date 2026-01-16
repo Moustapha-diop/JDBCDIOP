@@ -164,7 +164,7 @@ public class Main {
         int quantite=MenuUtil.lireEntier(scanner,0,Integer.MAX_VALUE);
         System.out.println("Entrer le libelle");
         String libelle=scanner.nextLine();
-       Produit p =new Produit(libelle,prix,quantite,u.getId());
+       Produit p =new Produit(libelle,prix,quantite,u);
         db.addProduit(p);
         System.out.println("Produit ajoute avec succes!!!");
     }
@@ -212,7 +212,7 @@ public class Main {
         int nouveauPrix = MenuUtil.lireEntier(scanner,1,Integer.MAX_VALUE);
         System.out.print("Nouvelle quantite : ");
         int nouvelleQuantite = MenuUtil.lireEntier(scanner,1,Integer.MAX_VALUE);
-        Produit p = new Produit(nouveauLibelle,nouveauPrix,nouvelleQuantite,u.getId());
+        Produit p = new Produit(nouveauLibelle,nouveauPrix,nouvelleQuantite,u);
         p.setId(id);
         db.updateProduit(p);
        
